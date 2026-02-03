@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will you be my Valentine?</title>
+<style>
+    body{
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        font-family: Arial, sans-serif;
+        text-align:center;
+        overflow:hidden;
+    }
+
+    h1{
+        margin-bottom:30px;
+    }
+
+    #buttons{
+        display:flex;
+        gap:20px;
+    }
+
+    #yesBtn{
+        font-size:24px;
+        padding:15px 30px;
+        transition:all 0.3s ease;
+    }
+
+    #noBtn{
+        font-size:24px;
+        padding:15px 30px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Will you be my Valentine? ❤️</h1>
+
+<div id="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<script>
+let scale = 1;
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("click", () => {
+    scale += 0.5;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    if (scale > 6) {
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = 0;
+        yesBtn.style.left = 0;
+        yesBtn.style.width = "100vw";
+        yesBtn.style.height = "100vh";
+        yesBtn.style.fontSize = "60px";
+        yesBtn.style.zIndex = 9999;
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = "<h1>YAY! 💖 Happy Valentine’s!</h1>";
+});
+</script>
+
+</body>
+</html>
